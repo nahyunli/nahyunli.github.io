@@ -81,61 +81,74 @@
   }
 
   /* ---------- page pieces ---------- */
+  function head(id, eyebrow, title) {
+    return '<header class="intro"><p class="eyebrow">' + eyebrow + '</p><h2 class="block-title">' + title + "</h2></header>";
+  }
+  function heroLinks() {
+    var L = S.links || {};
+    var b = [];
+    if (S.cv) b.push('<a class="btn btn-solid" href="' + esc(S.cv) + '" target="_blank" rel="noopener">Download CV</a>');
+    if (L.email) b.push('<a class="btn" href="mailto:' + esc(L.email) + '">Email</a>');
+    if (L.linkedin) b.push('<a class="btn" href="' + esc(L.linkedin) + '" target="_blank" rel="noopener">LinkedIn</a>');
+    if (L.scholar) b.push('<a class="btn" href="' + esc(L.scholar) + '" target="_blank" rel="noopener">Google Scholar</a>');
+    return b.length ? '<div class="btns hero-btns">' + b.join("") + "</div>" : "";
+  }
+
   function pubEntry(p) {
     var img = p.image ? '<img class="entry-img" src="' + esc(p.image) + '" alt="" loading="lazy">' : "";
     return '<article class="entry' + (img ? "" : " no-img") + '">' + img +
-      '<div class="entry-body"><p class="venue">' + esc(p.venue) + (p.year ? " · " + esc(p.year) : "") + "</p>" +
-      "<h3>" + esc(p.title) + '</h3><p class="entry-meta">' + boldName(p.authors) + "</p>" + linkBtns(p.links) + "</div></article>";
+      '<div class="entry-body"><p class="venue">' + esc(p.year) + "</p>" +
+      "<h3>" + esc(p.title) + '</h3><p class="entry-meta">' + boldName(p.authors) + "</p>" +
+      '<p class="entry-meta"><em>' + esc(p.venue) + "</em></p>" +
+      (p.summary ? '<p class="summary">' + md(p.summary) + "</p>" : "") + linkBtns(p.links) + "</div></article>";
   }
 
   function home() {
-    var sel = list(S.publications).filter(function (p) { return p.selected; });
-    return '<div class="page">' +
+    return '<section class="block" id="home">' +
       '<header class="hero">' + (S.banner ? '<img class="banner" src="' + esc(S.banner) + '" alt="">' : '<div class="banner"></div>') +
       '<div class="hero-id"><img class="hero-photo" src="' + esc(S.photo) + '" alt="Photo of ' + esc(S.name) + '">' +
       '<div class="hero-text"><h1>' + esc(S.name) + '</h1><p class="sub">' + esc(S.title) + '</p><p class="hero-meta"><span>' + esc(S.affiliation) + "</span>" +
       (S.location ? '<span class="loc">' + ICONS.pin + esc(S.location) + "</span>" : "") + "</p></div></div></header>" +
-      '<section class="section"><div class="prose">' + list(S.bio).map(function (p) { return "<p>" + md(p) + "</p>"; }).join("") + "</div></section>" +
-      (list(S.news).length ? '<section class="section"><div class="section-head"><h2>News</h2></div><ul class="news">' +
-        S.news.map(function (n) { return "<li><time>" + esc(n.date) + "</time><div>" + md(n.text) + "</div></li>"; }).join("") + "</ul></section>" : "") +
-      (sel.length ? '<section class="section"><div class="section-head"><h2>Selected Publications</h2><a class="more" href="#publications">View all →</a></div><div class="entries">' +
-        sel.map(pubEntry).join("") + "</div></section>" : "") +
-      "</div>";
+      '<div class="prose">' + list(S.bio).map(function (p) { return "<p>" + md(p) + "</p>"; }).join("") + "</div>" + heroLinks() +
+      (list(S.news).length ? '<div class="section"><div class="section-head"><h2>News</h2></div><ul class="news">' +
+        S.news.map(function (n) { return "<li><time>" + esc(n.date) + "</time><div>" + md(n.text) + "</div></li>"; }).join("") + "</ul></div>" : "") +
+      "</section>";
   }
 
   function publications() {
-    var groups = {}, order = [];
-    list(S.publications).forEach(function (p) {
-      var y = p.year || "Other";
-      if (!groups[y]) { groups[y] = []; order.push(y); }
-      groups[y].push(p);
-    });
-    return '<div class="page"><header class="intro"><p class="eyebrow">Research</p><h1>Publications</h1></header>' +
-      order.map(function (y) {
-        return '<section class="year-group"><div class="section-head"><p class="year-label">' + esc(y) + '</p></div><div class="entries">' + groups[y].map(pubEntry).join("") + "</div></section>";
-      }).join("") + "</div>";
+    var pubs = list(S.publications);
+    if (!pubs.length) return "";
+    return '<section class="block" id="publications">' + head("publications", "Research", "Publications") +
+      '<div class="entries">' + pubs.map(pubEntry).join("") + "</div>" +
+      (S.links && S.links.scholar ? '<p class="entry-meta">Full list on <a href="' + esc(S.links.scholar) + '" target="_blank" rel="noopener">Google Scholar</a>.</p>' : "") +
+      "</section>";
   }
 
   function work() {
-    return '<div class="page"><header class="intro"><p class="eyebrow">Career</p><h1>Work</h1></header>' +
+    var edu = list(S.education);
+    return '<section class="block" id="work">' + head("work", "Career", "Work") +
       '<ol class="timeline">' + list(S.work || S.experience).map(function (e) {
-        return '<li><span class="date">' + esc(e.start) + " – " + esc(e.end) + "</span><h3>" + esc(e.role) + "</h3>" +
+        return '<li><span class="date">' + esc(e.start) + (e.end ? " – " + esc(e.end) : "") + "</span><h3>" + esc(e.role) + "</h3>" +
           '<p class="org-line">' + esc(e.org) + (e.location ? " · " + esc(e.location) : "") + "</p>" +
           (list(e.points).length ? "<ul>" + e.points.map(function (pt) { return "<li>" + md(pt) + "</li>"; }).join("") + "</ul>" : "") + "</li>";
-      }).join("") + "</ol></div>";
+      }).join("") + "</ol>" +
+      (edu.length ? '<div class="section"><div class="section-head"><h2>Education</h2></div><ul class="edu">' + edu.map(function (d) {
+        return '<li><span class="date">' + esc(d.dates) + "</span><div><h3>" + esc(d.degree) + '</h3><p class="org-line">' + esc(d.school) + (d.detail ? " · " + esc(d.detail) : "") + "</p></div></li>";
+      }).join("") + "</ul></div>" : "") +
+      "</section>";
   }
 
   function projects() {
     var talks = list(S.talks);
-    return '<div class="page"><header class="intro"><p class="eyebrow">Work</p><h1>Projects</h1></header>' +
-      '<section class="section"><div class="entries">' + list(S.projects).map(function (p) {
+    return '<section class="block" id="projects">' + head("projects", "Research", "Projects") +
+      '<div class="entries">' + list(S.projects).map(function (p) {
         var img = p.image ? '<img class="entry-img" src="' + esc(p.image) + '" alt="" loading="lazy">' : "";
         return '<article class="entry' + (img ? "" : " no-img") + '">' + img + '<div class="entry-body"><span class="date">' + esc(p.date) + "</span><h3>" + esc(p.title) + "</h3>" +
           '<p class="entry-meta">' + md(p.description) + "</p>" +
           (list(p.tags).length ? '<ul class="tags">' + p.tags.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>" : "") +
           linkBtns(p.links) + "</div></article>";
-      }).join("") + "</div></section>" +
-      (talks.length ? '<section class="section" id="talks"><div class="section-head"><h2>Talks &amp; Posters</h2>' +
+      }).join("") + "</div>" +
+      (talks.length ? '<div class="section" id="talks"><div class="section-head"><h2>Talks &amp; Posters</h2>' +
         '<div class="filters" role="group" aria-label="Filter talks and posters">' +
         ["All", "Talk", "Poster"].map(function (f, i) { return '<button type="button" class="filter" data-filter="' + f + '" aria-pressed="' + (i === 0) + '">' + (f === "All" ? "All" : f + "s") + "</button>"; }).join("") +
         '</div></div><ul class="talks">' + talks.map(function (t, i) {
@@ -143,8 +156,49 @@
           return '<li class="talk" data-type="' + (isPoster ? "Poster" : "Talk") + '"><span class="badge ' + (isPoster ? "poster-t" : "talk-t") + '">' + (isPoster ? "Poster" : "Talk") + "</span>" +
             '<div class="talk-body"><h3>' + esc(t.title) + '</h3><p class="entry-meta">' + esc(t.event) + (t.location ? " · " + esc(t.location) : "") + (t.date ? " · " + esc(t.date) : "") + "</p></div>" +
             '<div class="btns">' + (t.file ? '<button type="button" class="btn" data-view="' + i + '">' + (isPoster ? "View poster" : "View slides") + "</button>" : "") + "</div></li>";
-        }).join("") + "</ul></section>" : "") +
-      "</div>";
+        }).join("") + "</ul></div>" : "") +
+      "</section>";
+  }
+
+  function portfolio() {
+    var items = list(S.portfolio);
+    if (!items.length) return "";
+    return '<section class="block" id="portfolio">' + head("portfolio", "Selected pieces", "Portfolio") +
+      '<div class="tiles">' + items.map(function (it, i) {
+        var inner = '<img src="' + esc(it.image) + '" alt="' + esc(it.title) + '" loading="lazy">';
+        var media = it.link ? '<a class="tile-media" href="' + esc(it.link) + '" target="_blank" rel="noopener">' + inner + "</a>"
+          : '<button type="button" class="tile-media" data-zoom="portfolio:' + i + '" aria-label="Enlarge ' + esc(it.title) + '">' + inner + "</button>";
+        return '<figure class="tile">' + media + '<figcaption><span class="date">' + esc(it.date) + "</span><h3>" +
+          (it.link ? '<a href="' + esc(it.link) + '" target="_blank" rel="noopener">' + esc(it.title) + "</a>" : esc(it.title)) +
+          '</h3><p class="entry-meta">' + md(it.caption) + "</p></figcaption></figure>";
+      }).join("") + "</div></section>";
+  }
+
+  function yearList(title, items) {
+    items = list(items);
+    if (!items.length) return "";
+    return '<div class="section"><div class="section-head"><h2>' + title + '</h2></div><ul class="news">' +
+      items.map(function (a) { return "<li><time>" + esc(a.year) + "</time><div>" + md(a.text) + "</div></li>"; }).join("") + "</ul></div>";
+  }
+
+  function more() {
+    var M = S.more || {}, L = S.links || {};
+    var acts = list(M.activities), gal = list(M.gallery);
+    var ig = L.instagram ? L.instagram.replace(/\/+$/, "").split("/").pop() : "";
+    return '<section class="block" id="more">' + head("more", "Beyond research", "More") +
+      (M.intro ? '<div class="prose"><p>' + md(M.intro) + "</p></div>" : "") +
+      yearList("Awards", M.awards) + yearList("Service &amp; Community", M.service) +
+      (acts.length ? '<div class="section"><div class="section-head"><h2>Activities</h2></div><ul class="acts">' + acts.map(function (a) {
+        return "<li><h3>" + esc(a.name) + '</h3><p class="entry-meta">' + md(a.text) + "</p></li>";
+      }).join("") + "</ul></div>" : "") +
+      (gal.length ? '<div class="section"><div class="section-head"><h2>Gallery</h2>' +
+        (ig ? '<a class="more" href="' + esc(L.instagram) + '" target="_blank" rel="noopener">More on Instagram →</a>' : "") +
+        '</div><div class="gallery">' + gal.map(function (g, i) {
+          return '<figure><button type="button" class="tile-media" data-zoom="gallery:' + i + '" aria-label="Enlarge photo"><img src="' + esc(g.image) + '" alt="' + esc(g.caption) + '" loading="lazy"></button>' +
+            (g.caption ? "<figcaption>" + esc(g.caption) + "</figcaption>" : "") + "</figure>";
+        }).join("") + "</div></div>" : "") +
+      (ig ? '<a class="ig-card" href="' + esc(L.instagram) + '" target="_blank" rel="noopener">' + ICONS.instagram + '<span><strong>@' + esc(ig) + '</strong><span class="entry-meta">Follow along on Instagram</span></span></a>' : "") +
+      "</section>";
   }
 
   function contact() {
@@ -154,63 +208,46 @@
     if (C.office || C.address) cards.push('<div class="contact-card"><p class="eyebrow">Office</p>' + (C.office ? "<p>" + esc(C.office) + "</p>" : "") + (C.address ? '<p class="entry-meta">' + esc(C.address) + "</p>" : "") + "</div>");
     var profiles = [["linkedin", "LinkedIn"], ["scholar", "Google Scholar"], ["github", "GitHub"], ["instagram", "Instagram"]].filter(function (p) { return L[p[0]]; });
     if (profiles.length) cards.push('<div class="contact-card"><p class="eyebrow">Profiles</p>' + profiles.map(function (p) { return '<p><a href="' + esc(L[p[0]]) + '" target="_blank" rel="noopener">' + p[1] + "</a></p>"; }).join("") + "</div>");
-    return '<div class="page"><header class="intro"><p class="eyebrow">Get in touch</p><h1>Contact</h1></header>' +
+    if (S.cv) cards.push('<div class="contact-card"><p class="eyebrow">CV</p><p><a href="' + esc(S.cv) + '" target="_blank" rel="noopener">Download my CV (PDF)</a></p></div>');
+    return '<section class="block" id="contact">' + head("contact", "Get in touch", "Contact") +
       (C.note ? '<div class="prose"><p>' + md(C.note) + "</p></div>" : "") +
-      '<div class="contact-grid">' + cards.join("") + "</div></div>";
+      '<div class="contact-grid">' + cards.join("") + "</div></section>";
   }
 
-  function portfolio() {
-    var items = list(S.portfolio);
-    return '<div class="page"><header class="intro"><p class="eyebrow">Selected pieces</p><h1>Portfolio</h1></header>' +
-      '<div class="tiles">' + items.map(function (it, i) {
-        var inner = '<img src="' + esc(it.image) + '" alt="' + esc(it.title) + '" loading="lazy">';
-        var media = it.link ? '<a class="tile-media" href="' + esc(it.link) + '" target="_blank" rel="noopener">' + inner + "</a>"
-          : '<button type="button" class="tile-media" data-zoom="portfolio:' + i + '" aria-label="Enlarge ' + esc(it.title) + '">' + inner + "</button>";
-        return '<figure class="tile">' + media + '<figcaption><span class="date">' + esc(it.date) + "</span><h3>" +
-          (it.link ? '<a href="' + esc(it.link) + '" target="_blank" rel="noopener">' + esc(it.title) + "</a>" : esc(it.title)) +
-          '</h3><p class="entry-meta">' + md(it.caption) + "</p></figcaption></figure>";
-      }).join("") + "</div></div>";
-  }
-
-  function more() {
-    var M = S.more || {}, L = S.links || {};
-    var acts = list(M.activities), gal = list(M.gallery);
-    var ig = L.instagram ? L.instagram.replace(/\/+$/, "").split("/").pop() : "";
-    return '<div class="page"><header class="intro"><p class="eyebrow">Beyond research</p><h1>More</h1></header>' +
-      (M.intro ? '<div class="prose"><p>' + md(M.intro) + "</p></div>" : "") +
-      (acts.length ? '<section class="section"><div class="section-head"><h2>Activities</h2></div><ul class="acts">' + acts.map(function (a) {
-        return "<li><h3>" + esc(a.name) + '</h3><p class="entry-meta">' + md(a.text) + "</p></li>";
-      }).join("") + "</ul></section>" : "") +
-      (gal.length ? '<section class="section"><div class="section-head"><h2>Gallery</h2>' +
-        (ig ? '<a class="more" href="' + esc(L.instagram) + '" target="_blank" rel="noopener">More on Instagram →</a>' : "") +
-        '</div><div class="gallery">' + gal.map(function (g, i) {
-          return '<figure><button type="button" class="tile-media" data-zoom="gallery:' + i + '" aria-label="Enlarge photo"><img src="' + esc(g.image) + '" alt="' + esc(g.caption) + '" loading="lazy"></button>' +
-            (g.caption ? "<figcaption>" + esc(g.caption) + "</figcaption>" : "") + "</figure>";
-        }).join("") + "</div></section>" : "") +
-      (ig ? '<a class="ig-card" href="' + esc(L.instagram) + '" target="_blank" rel="noopener">' + ICONS.instagram + '<span><strong>@' + esc(ig) + '</strong><span class="entry-meta">Follow along on Instagram</span></span></a>' : "") +
-      "</div>";
-  }
-
-  var RENDER = { home: home, publications: publications, work: work, projects: projects, portfolio: portfolio, more: more, contact: contact };
-
-  /* ---------- shell + routing ---------- */
-  root.innerHTML = sidebar() + '<main class="main" id="main"></main>';
+  /* ---------- one page + scroll-spy ---------- */
+  root.innerHTML = sidebar() + '<main class="main" id="main"><div class="page">' +
+    home() + publications() + work() + projects() + portfolio() + more() + contact() + "</div></main>";
   var main = document.getElementById("main");
 
-  function show() {
-    var id = (location.hash || "#home").slice(1);
-    if (id === "experience") id = "work";
-    if (!RENDER[id]) id = "home";
-    main.innerHTML = RENDER[id]();
+  // Hide nav links for sections that are empty
+  document.querySelectorAll(".nav a").forEach(function (a) {
+    if (!document.getElementById(a.getAttribute("data-page"))) a.hidden = true;
+  });
+  function setCurrent(id) {
     document.querySelectorAll(".nav a").forEach(function (a) {
-      if (a.getAttribute("data-page") === id) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+      if (a.getAttribute("data-page") === id) {
+        a.setAttribute("aria-current", "true");
+        if (window.innerWidth <= 860) a.scrollIntoView({ block: "nearest", inline: "nearest" });
+      } else a.removeAttribute("aria-current");
     });
-    var label = PAGES.filter(function (p) { return p.id === id; })[0].label;
-    document.title = id === "home" ? S.name : label + " · " + S.name;
-    window.scrollTo(0, 0);
   }
-  window.addEventListener("hashchange", show);
-  show();
+  var blocks = Array.prototype.slice.call(document.querySelectorAll(".block"));
+  function spy() {
+    var line = window.innerHeight * 0.3, cur = blocks[0] && blocks[0].id;
+    blocks.forEach(function (b) { if (b.getBoundingClientRect().top <= line) cur = b.id; });
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) cur = blocks[blocks.length - 1].id;
+    setCurrent(cur);
+  }
+  var ticking = false;
+  window.addEventListener("scroll", function () {
+    if (!ticking) { ticking = true; requestAnimationFrame(function () { spy(); ticking = false; }); }
+  }, { passive: true });
+  window.addEventListener("resize", spy);
+  spy();
+  if (location.hash && location.hash !== "#home") {
+    var target = document.getElementById(location.hash.slice(1) === "experience" ? "work" : location.hash.slice(1));
+    if (target) setTimeout(function () { target.scrollIntoView(); }, 0);
+  }
 
   /* ---------- clicks ---------- */
   main.addEventListener("click", function (e) {

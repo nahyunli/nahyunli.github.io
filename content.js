@@ -2,8 +2,8 @@
    YOUR WEBSITE CONTENT
    ---------------------------------------------------------------------
    This is the ONLY file you need to edit. Everything on the website
-   comes from here. Every field already has sample text in it, so you
-   can see where it shows up. Replace the samples with your own.
+   comes from here. The site is one scrolling page; the sidebar links
+   jump to each section below.
 
    Three rules that keep the site from breaking:
      1. Only change the text INSIDE the quotes "like this".
@@ -18,8 +18,9 @@
 
    Pictures and files:
      - Pictures go in the "images" folder, PDFs in the "files" folder.
-     - Easiest way to swap a picture: upload yours with the SAME file name
-       as the sample (e.g. banner.jpg) and nothing here needs to change.
+     - Pictures marked "PLACEHOLDER" say what would look good there.
+       Easiest swap: upload your picture with the SAME file name
+       (e.g. profile.jpg) and nothing here needs to change.
 
    If the page goes blank after an edit, you most likely deleted a
    quote mark, a comma, or a bracket. Undo your last change and retry.
@@ -27,184 +28,271 @@
 
 window.SITE = {
 
-  /* ===== 1. ABOUT YOU (sidebar + top of Home) ===== */
+  /* ===== 1. ABOUT YOU (sidebar + top of the page) ===== */
   name: "Nahyun (Lena) Lee",
-  title: "Ph.D. Candidate in Information Sciences and Technology",
+  title: "UX Researcher · Ph.D. Student in Information Sciences and Technology",
   affiliation: "College of IST · Penn State University",
   location: "State College, PA",
-  photo: "images/profile.jpg",     // your profile photo (square works best)
-  banner: "images/IMG_2226.jpeg",     // wide banner on Home, like LinkedIn (about 1600 × 400)
-  cv: "files/cv.pdf",              // your CV. Leave "" to hide the CV button.
+  photo: "images/profile.jpg",     // PLACEHOLDER: your headshot (square)
+  banner: "images/banner.jpg",     // PLACEHOLDER: wide banner, about 1600 × 400
+  cv: "files/cv.pdf",              // upload your CV as files/cv.pdf. Leave "" to hide the CV button.
 
   // Your name as it appears in author lists. It is shown in bold there.
   authorName: "Lee, N.",
 
   // Your bio. Each set of quotes is one paragraph.
   bio: [
-    "I am a Ph.D. candidate at the [College of Information Sciences and Technology](https://ist.psu.edu) at **Penn State University**. (Sample text: replace with one or two sentences about who you are.)",
-    "My research looks at how people perceive and make decisions with AI systems and autonomous vehicles. (Sample text: describe what you study and why it matters.)",
-    "Before Penn State, I earned my M.S. in Behavioral and Cognitive Neuroscience at **Korea University** and worked as a researcher in the Human Performance Lab. (Sample text: add your background.)"
+    "I'm a **UX researcher** and Ph.D. student at Penn State's [College of Information Sciences and Technology](https://ist.psu.edu). I study how people understand, trust, and make decisions with technology, and I turn what I find into practical design recommendations.",
+    "Over 5+ years of hands-on user research, I've run controlled experiments, large online surveys, and usability evaluations across three areas: **AI transparency** (how people read and act on \"AI-generated\" labels), **usable security**, and **automotive interfaces** such as head-up displays.",
+    "Before Penn State, I earned my M.S. in Behavioral and Cognitive Neuroscience at **Korea University**, where I worked as a researcher studying attention and decision-making. I'm a native Korean speaker, fluent in English, and have worked as a professional Korean–English interpreter."
   ],
 
-  /* ===== 2. LINKS (sidebar icons + Contact page) =====
+  /* ===== 2. LINKS (sidebar icons + Contact) =====
      Leave a link as "" to hide its icon. */
   links: {
     email: "nbl5304@psu.edu",
-    linkedin: "https://www.linkedin.com/in/your-profile",
-    scholar: "https://scholar.google.com/citations?user=YOUR-ID",
+    linkedin: "https://www.linkedin.com/in/lena-n-lee",
+    scholar: "https://scholar.google.com/citations?user=q0u69J4AAAAJ&hl=en",
     github: "https://github.com/nahyunli",
-    instagram: "https://www.instagram.com/nahyunli"
+    instagram: ""                  // add your Instagram link here to show it in More
   },
 
-  /* ===== 3. NEWS on Home (newest first) ===== */
+  /* ===== 3. NEWS (newest first) ===== */
   news: [
-    { date: "Oct 2026", text: "Launched my personal website. (Sample: replace with your latest update.)" },
-    { date: "2025",     text: "New paper published in *Journal Name*. [Read it here](https://example.com)." },
-    { date: "2024",     text: "Presented at **OPAM 32**." },
+    { date: "Fall 2026", text: "Gave a guest lecture on **human-centered design principles** in Penn State's undergraduate UX prototyping course." },
+    { date: "2026",      text: "Presented a poster on multimodal AI as a driving assistant at **IndustryXchange 2026**." },
+    { date: "2026",      text: "Joined the Artifact Evaluation Committee for **USENIX VehicleSec 2026**." },
+    { date: "2025",      text: "Mouse-tracking study published in *Cognition*. [Read it](https://doi.org/10.1016/j.cognition.2025.106259)." },
+    { date: "2024",      text: "Received the **Robert W. Graham Endowed Graduate Fellowship** at Penn State." },
+    { date: "2024",      text: "Head-up display study published in *Human Factors*. [Read it](https://doi.org/10.1177/00187208231181496)." },
     { date: "Fall 2024", text: "Started my Ph.D. at the College of IST, **Penn State University**." },
   ],
 
   /* ===== 4. PUBLICATIONS (newest first) =====
-     selected: true  -> also shown on Home
-     image           -> optional picture. Leave "" for none.
-     links           -> any buttons you want. Delete the ones you don't need. */
+     summary -> one plain-language line for non-academic readers ("" to hide)
+     image   -> optional picture. Leave "" for none. */
   publications: [
     {
-      title: "Sample paper title: replace with the full title of your newest paper",
-      authors: "Lee, N., Coauthor, A., & Coauthor, B.",
-      venue: "Journal Name",
+      title: "Spatiotemporal dynamics of mouse tracking reveal general and selective control mechanisms of the congruency sequence effect in Simon tasks",
+      authors: "Kim, M. J., Lim, C. E., Rheem, H., Lee, N., & Cho, Y. S.",
+      venue: "Cognition, 264, 106259",
       year: "2025",
-      image: "images/pub-sample-1.png",
-      selected: true,
+      summary: "Tracking cursor movement moment by moment shows how people adjust their decisions after a confusing trial.",
+      image: "images/pub-cognition-2025.jpg",
       links: [
-        { label: "Paper", url: "https://example.com" },
-        { label: "PDF",   url: "files/cv.pdf" }
+        { label: "Paper", url: "https://doi.org/10.1016/j.cognition.2025.106259" }
       ]
     },
     {
-      title: "Second sample paper on spatial cognition and arrow direction processing",
-      authors: "Coauthor, A., Lee, N., & Coauthor, C.",
-      venue: "Journal or Conference Name",
-      year: "2023",
-      image: "images/pub-sample-2.png",
-      selected: true,
+      title: "Visual complexity of head-up display in automobiles modulates attentional tunneling",
+      authors: "Lee, J.*, Lee, N.*, Ju, J.*, Chae, J., Park, J., Ryu, H. S., & Cho, Y. S. (*co-first authors)",
+      venue: "Human Factors, 66(7), 1879–1892",
+      year: "2024",
+      summary: "Busier in-car head-up displays narrow drivers' attention, so simpler HUD layouts support safer driving.",
+      image: "images/pub-hf-2024.jpg",
       links: [
-        { label: "Paper", url: "https://example.com" }
+        { label: "Paper", url: "https://doi.org/10.1177/00187208231181496" }
       ]
     },
     {
-      title: "Third sample paper without a picture",
-      authors: "Lee, N., & Coauthor, A.",
-      venue: "Conference Proceedings",
-      year: "2022",
-      image: "",
-      selected: false,
-      links: []
+      title: "Investigating the nature of spatial codes for different modes of Simon tasks: Evidence from congruency sequence effects and delta functions",
+      authors: "Lee, N., & Cho, Y. S.",
+      venue: "Journal of Experimental Psychology: Human Perception and Performance, 50(8), 819–841",
+      year: "2024",
+      summary: "People process visual direction cues (like arrows) differently from verbal ones (like the word \"left\"), and each shapes their responses in its own way.",
+      image: "images/pub-jephpp-2024.jpg",
+      links: [
+        { label: "Paper", url: "https://doi.org/10.1037/xhp0001220" }
+      ]
     },
   ],
 
   /* ===== 5. WORK (newest first) ===== */
   work: [
     {
-      role: "Ph.D. Candidate · Graduate Researcher",
-      org: "College of Information Sciences and Technology, Penn State University",
-      location: "State College, PA",
-      start: "Fall 2024",
+      role: "Graduate Research Assistant",
+      org: "College of Information Sciences and Technology, Penn State University (Advisor: Aiping Xiong)",
+      location: "University Park, PA",
+      start: "Aug 2024",
       end: "Present",
       points: [
-        "Sample: what you research or work on in this role.",
-        "Sample: a result, paper, or responsibility you're proud of."
+        "Evaluated AI-content disclosure features from Meta, Google, and TikTok, measuring how users understand, trust, and act on the labels.",
+        "Designed and ran online experiments and surveys with ~900 social-media users on how people label, perceive, and respond to AI-generated images.",
+        "Built a benchmark testing how well multimodal AI models interpret U.S. road signs and reason spatially as driving assistants.",
+        "Developing frameworks to evaluate how people delegate decisions and control to AI agents."
       ]
     },
     {
-      role: "Researcher",
-      org: "Behavioral Science Center & Human Performance Lab, Korea University",
-      location: "Seoul, Korea",
-      start: "Year",
-      end: "2024",
+      role: "Graduate Teaching Assistant",
+      org: "Emerging Issues and Technologies: Prototyping for User Experience, Penn State University",
+      location: "University Park, PA",
+      start: "Fall 2026",
+      end: "",
       points: [
-        "Sample: programmed attention and conflict tasks for behavioral experiments.",
-        "Sample: analyzed reaction-time and mouse-tracking data."
+        "Guest-lectured on human-centered design principles in an undergraduate UX prototyping course."
+      ]
+    },
+    {
+      role: "Full-Time Researcher",
+      org: "Behavioral Science Center, Korea University",
+      location: "Seoul, Korea",
+      start: "Mar 2023",
+      end: "Jul 2024",
+      points: [
+        "Led collection and analysis of cursor-movement (mouse-tracking) data, extracting trajectory features that reveal users' moment-to-moment decision processes.",
+        "Analysis contributed to a peer-reviewed publication in *Cognition* (2025)."
+      ]
+    },
+    {
+      role: "Graduate Research Assistant",
+      org: "Human Performance Lab, School of Psychology, Korea University",
+      location: "Seoul, Korea",
+      start: "Mar 2021",
+      end: "Feb 2023",
+      points: [
+        "Led a driving-simulator study on how head-up display complexity and layout affect driver attention and performance; produced design implications for automotive HUDs, published in *Human Factors* (2024).",
+        "Designed and ran behavioral experiments with ~300 participants (MATLAB), showing how people process visual vs. verbal spatial cues and how each shapes their responses."
+      ]
+    },
+    {
+      role: "Teaching Assistant & Research Methods Workshop Facilitator",
+      org: "Korea University",
+      location: "Seoul, Korea",
+      start: "Mar 2021",
+      end: "Jun 2024",
+      points: [
+        "Teaching assistant for *User Experience and Psychology* and *Attention and Response Selection*.",
+        "Trained undergraduate researchers in experiment design and data analysis through quarterly workshops."
+      ]
+    },
+    {
+      role: "Bilingual Communications Coordinator & Interpreter",
+      org: "Curtiss-Wright Corporation / Farris",
+      location: "Remote (Seoul, Korea)",
+      start: "Aug 2020",
+      end: "Apr 2024",
+      points: [
+        "Interpreted Korean–English strategic meetings and B2B negotiations; translated contracts and technical reports."
       ]
     },
   ],
 
-  /* ===== 6. PROJECTS (bigger research projects) ===== */
+  /* ===== 6. EDUCATION (shown under Work, newest first) ===== */
+  education: [
+    { degree: "Ph.D., Information Sciences and Technology", detail: "Privacy and Cybersecurity Informatics", school: "The Pennsylvania State University", dates: "2024 – Present" },
+    { degree: "M.S., Behavioral and Cognitive Neuroscience", detail: "School of Psychology", school: "Korea University", dates: "2021 – 2023" },
+    { degree: "B.A., Psychology; B.A., Public Governance", detail: "School of Interdisciplinary Studies", school: "Korea University", dates: "2016 – 2021" },
+  ],
+
+  /* ===== 7. PROJECTS (bigger research projects) ===== */
   projects: [
     {
-      title: "Sample project: security in autonomous vehicles",
+      title: "How people read and act on \"AI-generated\" labels",
       date: "2024 – Present",
-      description: "Sample text: two or three sentences about the project, your role in it, and what came out of it.",
-      image: "images/portfolio-3.jpg",
-      tags: ["Autonomous vehicles", "Computer vision"],
+      description: "Evaluated the AI-content disclosure features used by Meta, Google, and TikTok, then ran online experiments and surveys with ~900 social-media users to see how people decide to label their own images and how others perceive and respond to those labels.",
+      image: "images/proj-ai-labels.jpg",
+      tags: ["User studies", "Survey design", "Human–AI interaction", "Usable security"],
+      links: []
+    },
+    {
+      title: "Can multimodal AI guide drivers? A road-sign benchmark",
+      date: "2024 – Present",
+      description: "Built a benchmark that tests how well multimodal large language models interpret arrow-based U.S. road signs and reason about space, a first step toward judging whether they're ready to act as driving assistants. Presented at IndustryXchange 2026.",
+      image: "images/proj-mllm-roadsigns.jpg",
+      tags: ["AI evaluation", "Driving assistance", "Benchmarking"],
+      links: []
+    },
+    {
+      title: "Delegating decisions to AI agents",
+      date: "2024 – Present",
+      description: "Developing evaluation frameworks for how people hand off decisions and control to AI agents, and when they choose to keep that control for themselves.",
+      image: "images/proj-agency.jpg",
+      tags: ["Human–AI interaction", "Framework design"],
+      links: []
+    },
+    {
+      title: "Head-up display design and driver attention",
+      date: "2021 – 2023",
+      description: "Led a driving-simulator study comparing head-up displays of different visual complexity and layout. Busier displays narrowed drivers' attention, which led to concrete design recommendations for automotive HUDs. Published in *Human Factors* (2024).",
+      image: "images/proj-hud.jpg",
+      tags: ["Human factors", "Automotive HMI", "Experimental design"],
       links: [
-        { label: "Website", url: "https://example.com" }
+        { label: "Paper", url: "https://doi.org/10.1177/00187208231181496" }
       ]
     },
     {
-      title: "Sample project without a picture",
-      date: "2022 – 2024",
-      description: "Sample text: projects without a picture still look tidy. Leave image as \"\" to skip it.",
+      title: "Reading decisions from cursor movement",
+      date: "2023 – 2024",
+      description: "Led mouse-tracking data collection and extracted trajectory features that show how people's decisions unfold moment by moment, not just where they end up. Contributed to a paper in *Cognition* (2025).",
+      image: "images/proj-mousetracking.jpg",
+      tags: ["Behavioral analytics", "Interaction tracking"],
+      links: [
+        { label: "Paper", url: "https://doi.org/10.1016/j.cognition.2025.106259" }
+      ]
+    },
+    {
+      title: "Visual vs. verbal direction cues",
+      date: "2021 – 2023",
+      description: "Designed and ran behavioral experiments with ~300 participants comparing how people respond to spatial cues shown as locations, arrows, or words. Published in the *Journal of Experimental Psychology: Human Perception and Performance* (2024).",
       image: "",
-      tags: ["Spatial cognition"],
-      links: []
+      tags: ["Experimental design", "MATLAB", "Cognition"],
+      links: [
+        { label: "Paper", url: "https://doi.org/10.1037/xhp0001220" }
+      ]
     },
   ],
 
-  /* ===== 7. TALKS & POSTERS (on the Projects page, newest first) =====
-     HOW TO ADD ONE:
+  /* ===== 8. TALKS & POSTERS (in Projects, newest first) =====
+     HOW TO ADD A FILE TO ONE:
        a) Export your slides or poster as a PDF (or a poster as .jpg/.png).
        b) Upload it into the "files" folder.
-       c) Copy a block below and set file: to the new file name.
+       c) Set file: "files/your-file.pdf" on that block.
      type must be "Talk" or "Poster". Leave file: "" if you have no file. */
   talks: [
-    {
-      type: "Talk",
-      title: "Sample talk title (replace)",
-      event: "OPAM 32",
-      location: "City, State",
-      date: "2024",
-      file: "files/sample-talk.pdf"
-    },
-    {
-      type: "Poster",
-      title: "Sample poster on spatial cognition and cognitive control",
-      event: "Annual Meeting of the Psychonomic Society",
-      location: "City, State",
-      date: "2023",
-      file: "files/sample-poster.pdf"
-    },
-    {
-      type: "Poster",
-      title: "Sample poster on attention modulation in driving",
-      event: "Applied Human Factors and Ergonomics (AHFE) Conference",
-      location: "City, State",
-      date: "2022",
-      file: ""
-    },
+    { type: "Poster", title: "Can MLLMs Lead The Way? Evaluating MLLM Performance as Driving Assistant for Arrow-based Road Sign Comprehension", event: "IndustryXchange 2026", location: "University Park, PA", date: "2026", file: "" },
+    { type: "Poster", title: "Diametrical Response Layout in Mouse-Tracking Method for Spatiotemporal Divergence of the Simon Effects", event: "OPAM 32", location: "New York, NY", date: "2024", file: "" },
+    { type: "Poster", title: "High-Frequency Stimulus: Enhanced Cognitive Control or Mere Habitual Facilitation?", event: "64th Annual Meeting of the Psychonomic Society", location: "San Francisco, CA", date: "2023", file: "" },
+    { type: "Poster", title: "Different Patterns of the Delta Function in Mouse-Tracking Measures: The Location-, Arrow-, and Word-based Simon Tasks", event: "63rd Annual Meeting of the Psychonomic Society", location: "Boston, MA", date: "2022", file: "" },
+    { type: "Poster", title: "Simple is the Best!: Visual Complexity of Head-Up Display Modulates Driving Performance", event: "Applied Human Factors and Ergonomics Conference", location: "New York, NY", date: "2022", file: "" },
+    { type: "Talk",   title: "Simple is the Best!: Visual Complexity of Head-Up Display Modulates Driving Performance", event: "Korean Society for Cognitive and Biological Psychology (Award for Excellent Academic Talk)", location: "Virtual", date: "2022", file: "" },
+    { type: "Poster", title: "Cognitive Control in Location- and Arrow-based Simon Tasks", event: "62nd Annual Meeting of the Psychonomic Society", location: "Virtual", date: "2021", file: "" },
+    { type: "Talk",   title: "Cognitive Control in Different Modes of Task-irrelevant Spatial Information", event: "Korean Society for Cognitive and Biological Psychology", location: "Virtual", date: "2021", file: "" },
   ],
 
-  /* ===== 8. PORTFOLIO (picture grid of smaller things) =====
-     Each item is a picture with a title and one short line.
+  /* ===== 9. PORTFOLIO (picture grid of smaller things) =====
+     The pictures are PLACEHOLDERS that say what would look good.
      link is optional: leave "" and clicking the picture just enlarges it. */
   portfolio: [
-    { title: "Sample item one",   caption: "One short line about what this is.", date: "2026", image: "images/portfolio-1.jpg", link: "" },
-    { title: "Sample item two",   caption: "A design, figure, event, or side project.", date: "2026", image: "images/portfolio-2.jpg", link: "https://example.com" },
-    { title: "Sample item three", caption: "Anything small you made or did.", date: "2025", image: "images/portfolio-3.jpg", link: "" },
-    { title: "Sample item four",  caption: "One short line about what this is.", date: "2025", image: "images/portfolio-4.jpg", link: "" },
-    { title: "Sample item five",  caption: "One short line about what this is.", date: "2024", image: "images/portfolio-5.jpg", link: "" },
-    { title: "Sample item six",   caption: "One short line about what this is.", date: "2024", image: "images/portfolio-6.jpg", link: "" },
+    { title: "Guest lecture: human-centered design", caption: "Undergraduate UX prototyping course, Penn State.", date: "Fall 2026", image: "images/portfolio-1.jpg", link: "" },
+    { title: "IndustryXchange poster",              caption: "Evaluating multimodal AI as a driving assistant.", date: "2026", image: "images/portfolio-2.jpg", link: "" },
+    { title: "Head-up display designs",             caption: "Display layouts tested in the driving-simulator study.", date: "2022", image: "images/portfolio-3.jpg", link: "" },
+    { title: "KGSA events",                         caption: "Vice President, Korean Graduate Student Association at Penn State.", date: "2026", image: "images/portfolio-4.jpg", link: "" },
+    { title: "Research methods workshops",          caption: "Quarterly workshops for undergraduate researchers at Korea University.", date: "2021 – 2024", image: "images/portfolio-5.jpg", link: "" },
+    { title: "Study materials",                     caption: "A survey or experiment interface I designed.", date: "2025", image: "images/portfolio-6.jpg", link: "" },
   ],
 
-  /* ===== 9. MORE (casual page: activities + photo gallery) ===== */
+  /* ===== 10. MORE (awards, service, activities, photo gallery) ===== */
   more: {
     intro: "Outside of research, here's what keeps me busy. (Sample text: replace with a sentence about yourself.)",
 
+    awards: [
+      { year: "2024", text: "Robert W. Graham Endowed Graduate Fellowship, Penn State University" },
+      { year: "2022", text: "Award for Excellent Academic Talk, Korean Society for Cognitive and Biological Psychology" },
+      { year: "2021", text: "Award of Excellence and Research Challenger Program Scholarship, Korea University" },
+    ],
+
+    service: [
+      { year: "2026",           text: "Artifact Evaluation Committee, USENIX Vehicle Security and Privacy (VehicleSec)" },
+      { year: "2026 – Present", text: "Vice President, Korean Graduate Student Association, Penn State" },
+      { year: "2024 – Present", text: "Affiliate, Center for Socially Responsible Artificial Intelligence, Penn State" },
+      { year: "Dec 2025",       text: "Pro bono Korean–English interpreter, Ministry of Justice, Republic of Korea" },
+    ],
+
     activities: [
-      { name: "Tennis",            text: "Sample: a line about how you play or how long." },
-      { name: "Art museums",       text: "Sample: a favorite museum or gallery." },
-      { name: "Cello",             text: "Sample: what you like to play." },
-      { name: "Travel",            text: "Sample: a favorite place you've been." },
+      { name: "Tennis",      text: "Sample: a line about how you play or how long." },
+      { name: "Art museums", text: "Sample: a favorite museum or gallery." },
+      { name: "Cello",       text: "Sample: what you like to play." },
+      { name: "Travel",      text: "Sample: a favorite place you've been." },
     ],
 
     // Photo gallery. Click a photo to enlarge it. Any picture shape works.
@@ -218,10 +306,10 @@ window.SITE = {
     ]
   },
 
-  /* ===== 10. CONTACT PAGE ===== */
+  /* ===== 11. CONTACT ===== */
   contact: {
-    note: "Feel free to contact me for any discussions or project collaborations.",
-    office: "Westgate Building, Penn State University (Sample: your office or room)",
-    address: "State College, PA 16802"
+    note: "I'm always happy to talk about user research, human–AI interaction, or opportunities to collaborate. Email is the best way to reach me.",
+    office: "",                    // e.g. "Westgate Building, Penn State University". Leave "" to hide.
+    address: ""
   },
 };

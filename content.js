@@ -311,7 +311,7 @@ window.SITE = {
   /* ===== 11. CONTACT ===== */
   contact: {
     note: "I'm always happy to talk about user research, human–AI interaction, or opportunities to collaborate. Email is the best way to reach me.",
-    office: "",                    // e.g. "Westgate Building, Penn State University". Leave "" to hide.
-    address: ""
+    office: "Eric J. Barron Innovation Hub, Penn State University",                    // e.g. "Westgate Building, Penn State University". Leave "" to hide.
+    address: "123 S Burrowes St, State College, PA 16801"
   },
 };

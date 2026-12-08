@@ -299,12 +299,12 @@ window.SITE = {
 
     // Photo gallery. Click a photo to enlarge it. Any picture shape works.
     gallery: [
-      { image: "images/gallery-1.jpg", caption: "Sample caption: where and when" },
-      { image: "images/gallery-2.jpg", caption: "Sample caption" },
-      { image: "images/gallery-3.jpg", caption: "Sample caption" },
-      { image: "images/gallery-4.jpg", caption: "Sample caption" },
-      { image: "images/gallery-5.jpg", caption: "Sample caption" },
-      { image: "images/gallery-6.jpg", caption: "Sample caption" },
+      { image: "images/gallery-1.jpg", caption: "Master Graduation at Korea University. 2024" },
+      // { image: "images/gallery-2.jpg", caption: "Sample caption" },
+      // { image: "images/gallery-3.jpg", caption: "Sample caption" },
+      // { image: "images/gallery-4.jpg", caption: "Sample caption" },
+      // { image: "images/gallery-5.jpg", caption: "Sample caption" },
+      // { image: "images/gallery-6.jpg", caption: "Sample caption" },
     ]
   },
 

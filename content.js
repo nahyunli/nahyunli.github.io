@@ -161,7 +161,9 @@ window.SITE = {
       start: "Mar 2021",
       end: "Jun 2024",
       points: [
-        "Teaching assistant for *User Experience and Psychology* and *Attention and Response Selection*.",
+        "TA and small-group tutor for *Attention and Response Selection*, taught entirely in English (Spring 2021, 2022): led experiment lab sessions and coached teams, including international students, through research proposals and posters. Students I mentored went on to submit their research to a conference poster session.",
+        "TA for *Foundations of Psychology*, a ~150-student lecture course (Spring 2021): handled grading and exam proctoring.",
+        "TA for *User Experience and Psychology*.",
         "Trained undergraduate researchers in experiment design and data analysis through quarterly workshops."
       ]
     },
@@ -182,6 +184,7 @@ window.SITE = {
     { degree: "Ph.D., Information Sciences and Technology", detail: "Privacy and Cybersecurity Informatics", school: "The Pennsylvania State University", dates: "2024 – Present" },
     { degree: "M.S., Behavioral and Cognitive Neuroscience", detail: "School of Psychology", school: "Korea University", dates: "2021 – 2023" },
     { degree: "B.A., Psychology; B.A., Public Governance", detail: "School of Interdisciplinary Studies", school: "Korea University", dates: "2016 – 2021" },
+    { degree: "Exchange Student", detail: "Milan, Italy", school: "Università Cattolica del Sacro Cuore", dates: "Fall 2018" },
   ],
 
   /* ===== 7. PROJECTS (bigger research projects) ===== */
@@ -265,9 +268,7 @@ window.SITE = {
   portfolio: [
     { title: "Guest lecture: human-centered design", caption: "Undergraduate UX prototyping course, Penn State.", date: "Fall 2026", image: "images/portfolio-1.jpg", link: "" },
     { title: "IndustryXchange poster",              caption: "Evaluating multimodal AI as a driving assistant.", date: "2026", image: "images/portfolio-2.jpg", link: "" },
-    { title: "Head-up display designs",             caption: "Display layouts tested in the driving-simulator study.", date: "2022", image: "images/portfolio-3.jpg", link: "" },
     { title: "KGSA events",                         caption: "Vice President, Korean Graduate Student Association at Penn State.", date: "2026", image: "images/portfolio-4.jpg", link: "" },
-    { title: "Research methods workshops",          caption: "Quarterly workshops for undergraduate researchers at Korea University.", date: "2021 – 2024", image: "images/portfolio-5.jpg", link: "" },
     { title: "Study materials",                     caption: "A survey or experiment interface I designed.", date: "2025", image: "images/portfolio-6.jpg", link: "" },
   ],
 
@@ -277,6 +278,7 @@ window.SITE = {
 
     awards: [
       { year: "2024", text: "Robert W. Graham Endowed Graduate Fellowship, Penn State University" },
+      { year: "2021 – 2023", text: "Brain Korea 21 Scholarship for Graduate Researchers, Ministry of Education, Korea" },
       { year: "2022", text: "Award for Excellent Academic Talk, Korean Society for Cognitive and Biological Psychology" },
       { year: "2021", text: "Award of Excellence and Research Challenger Program Scholarship, Korea University" },
     ],

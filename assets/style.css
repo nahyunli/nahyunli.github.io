@@ -212,7 +212,7 @@ h3 { font-size: 1.12rem; font-weight: 600; line-height: 1.35; }
 a.tile-media { cursor: pointer; }
 .tile-media img { width: 100%; height: 100%; object-fit: cover; transition: transform .35s ease; }
 .tile-media:hover img { transform: scale(1.04); }
-.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 28px 22px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 28px 22px; }
 .tile { margin: 0; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
 .tile .tile-media { aspect-ratio: 4 / 3; }
 .tile figcaption { display: flex; flex-direction: column; gap: 2px; }

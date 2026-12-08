@@ -59,14 +59,14 @@ window.SITE = {
 
   /* ===== 3. NEWS (newest first) ===== */
   news: [
-    { date: "Fall 2026", text: "Gave a guest lecture on **human-centered design principles** in Penn State's undergraduate UX prototyping course." },
-    { date: "2026",      text: "Presented a poster on multimodal AI as a driving assistant at **IndustryXchange 2026**." },
+    { date: "Nov 2026",  text: "Gave a guest lecture on **human-centered design principles** in Penn State's undergraduate UX prototyping course." },
+    { date: "May 2026",  text: "Presented a poster on multimodal AI as a driving assistant at **IndustryXchange 2026**." },
     { date: "2026",      text: "Joined the Artifact Evaluation Committee for **USENIX VehicleSec 2026**." },
     { date: "2025",      text: "Mouse-tracking study published in *Cognition*. [Read it](https://doi.org/10.1016/j.cognition.2025.106259)." },
-    { date: "2024",      text: "Received the **Robert W. Graham Endowed Graduate Fellowship** at Penn State." },
+    { date: "Aug 2024",  text: "Received the **Robert W. Graham Endowed Graduate Fellowship** at Penn State." },
+    { date: "Aug 2024",  text: "Started my Ph.D. at the College of IST, **Penn State University**." },
     { date: "2024",      text: "Head-up display study published in *Human Factors*. [Read it](https://doi.org/10.1177/00187208231181496)." },
-    { date: "Fall 2024", text: "Started my Ph.D. at the College of IST, **Penn State University**." },
-  ],
+  ], 
 
   /* ===== 4. PUBLICATIONS (newest first) =====
      summary -> one plain-language line for non-academic readers ("" to hide)
@@ -214,7 +214,7 @@ window.SITE = {
       links: []
     },
     {
-      title: "Head-up display design and driver attention",
+      title: "Head-up display visual complexity and driver attention",
       date: "2021 – 2023",
       description: "Led a driving-simulator study comparing head-up displays of different visual complexity and layout. Busier displays narrowed drivers' attention, which led to concrete design recommendations for automotive HUDs. Published in *Human Factors* (2024).",
       image: "images/proj-hud.jpg",
@@ -277,7 +277,7 @@ window.SITE = {
     intro: "Outside of research, here's what keeps me busy. (Sample text: replace with a sentence about yourself.)",
 
     awards: [
-      { year: "2024", text: "Robert W. Graham Endowed Graduate Fellowship, Penn State University" },
+      { year: "2024", text: "Robert W. Graham Endowed Graduate Fellowship, Penn State University ($3,000)" },
       { year: "2021 – 2023", text: "Brain Korea 21 Scholarship for Graduate Researchers, Ministry of Education, Korea" },
       { year: "2022", text: "Award for Excellent Academic Talk, Korean Society for Cognitive and Biological Psychology" },
       { year: "2021", text: "Award of Excellence and Research Challenger Program Scholarship, Korea University" },
@@ -290,12 +290,12 @@ window.SITE = {
       { year: "Dec 2025",       text: "Pro bono Korean–English interpreter, Ministry of Justice, Republic of Korea" },
     ],
 
-    activities: [
-      { name: "Tennis",      text: "Sample: a line about how you play or how long." },
-      { name: "Art museums", text: "Sample: a favorite museum or gallery." },
-      { name: "Cello",       text: "Sample: what you like to play." },
-      { name: "Travel",      text: "Sample: a favorite place you've been." },
-    ],
+    // activities: [
+    //   { name: "Tennis",      text: "Sample: a line about how you play or how long." },
+    //   { name: "Art museums", text: "Sample: a favorite museum or gallery." },
+    //   { name: "Cello",       text: "Sample: what you like to play." },
+    //   { name: "Travel",      text: "Sample: a favorite place you've been." },
+    // ],
 
     // Photo gallery. Click a photo to enlarge it. Any picture shape works.
     gallery: [

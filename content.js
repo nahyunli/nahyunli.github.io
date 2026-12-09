@@ -252,25 +252,25 @@ window.SITE = {
        c) Set file: "files/your-file.pdf" on that block.
      type must be "Talk" or "Poster". Leave file: "" if you have no file. */
   talks: [
-    { type: "Poster", title: "Can MLLMs Lead The Way? Evaluating MLLM Performance as Driving Assistant for Arrow-based Road Sign Comprehension", event: "IndustryXchange 2026", location: "University Park, PA", date: "2026", file: "" },
-    { type: "Poster", title: "Diametrical Response Layout in Mouse-Tracking Method for Spatiotemporal Divergence of the Simon Effects", event: "OPAM 32", location: "New York, NY", date: "2024", file: "" },
-    { type: "Poster", title: "High-Frequency Stimulus: Enhanced Cognitive Control or Mere Habitual Facilitation?", event: "64th Annual Meeting of the Psychonomic Society", location: "San Francisco, CA", date: "2023", file: "" },
-    { type: "Poster", title: "Different Patterns of the Delta Function in Mouse-Tracking Measures: The Location-, Arrow-, and Word-based Simon Tasks", event: "63rd Annual Meeting of the Psychonomic Society", location: "Boston, MA", date: "2022", file: "" },
-    { type: "Poster", title: "Simple is the Best!: Visual Complexity of Head-Up Display Modulates Driving Performance", event: "Applied Human Factors and Ergonomics Conference", location: "New York, NY", date: "2022", file: "" },
+    { type: "Poster", title: "Can MLLMs Lead The Way? Evaluating MLLM Performance as Driving Assistant for Arrow-based Road Sign Comprehension", event: "IndustryXchange 2026", location: "University Park, PA", date: "2026", file: "files/poster-6.pdf" },
+    { type: "Poster", title: "Diametrical Response Layout in Mouse-Tracking Method for Spatiotemporal Divergence of the Simon Effects", event: "OPAM 32", location: "New York, NY", date: "2024", file: "files/poster-5.pdf" },
+    { type: "Poster", title: "High-Frequency Stimulus: Enhanced Cognitive Control or Mere Habitual Facilitation?", event: "64th Annual Meeting of the Psychonomic Society", location: "San Francisco, CA", date: "2023", file: "files/poster-4.pdf" },
+    { type: "Poster", title: "Different Patterns of the Delta Function in Mouse-Tracking Measures: The Location-, Arrow-, and Word-based Simon Tasks", event: "63rd Annual Meeting of the Psychonomic Society", location: "Boston, MA", date: "2022", file: "files/poster-3.pdf" },
+    { type: "Poster", title: "Simple is the Best!: Visual Complexity of Head-Up Display Modulates Driving Performance", event: "Applied Human Factors and Ergonomics Conference", location: "New York, NY", date: "2022", file: "files/poster-2.pdf" },
     { type: "Talk",   title: "Simple is the Best!: Visual Complexity of Head-Up Display Modulates Driving Performance", event: "Korean Society for Cognitive and Biological Psychology (Award for Excellent Academic Talk)", location: "Virtual", date: "2022", file: "" },
-    { type: "Poster", title: "Cognitive Control in Location- and Arrow-based Simon Tasks", event: "62nd Annual Meeting of the Psychonomic Society", location: "Virtual", date: "2021", file: "" },
+    { type: "Poster", title: "Cognitive Control in Location- and Arrow-based Simon Tasks", event: "62nd Annual Meeting of the Psychonomic Society", location: "Virtual", date: "2021", file: "files/poster-1.pdf" },
     { type: "Talk",   title: "Cognitive Control in Different Modes of Task-irrelevant Spatial Information", event: "Korean Society for Cognitive and Biological Psychology", location: "Virtual", date: "2021", file: "" },
   ],
 
   /* ===== 9. PORTFOLIO (picture grid of smaller things) =====
      The pictures are PLACEHOLDERS that say what would look good.
      link is optional: leave "" and clicking the picture just enlarges it. */
-  portfolio: [
-    { title: "Guest lecture: human-centered design", caption: "Undergraduate UX prototyping course, Penn State.", date: "Fall 2026", image: "images/portfolio-1.jpg", link: "" },
-    { title: "IndustryXchange poster",              caption: "Evaluating multimodal AI as a driving assistant.", date: "2026", image: "images/portfolio-2.jpg", link: "" },
-    { title: "KGSA events",                         caption: "Vice President, Korean Graduate Student Association at Penn State.", date: "2026", image: "images/portfolio-4.jpg", link: "" },
-    { title: "Study materials",                     caption: "A survey or experiment interface I designed.", date: "2025", image: "images/portfolio-6.jpg", link: "" },
-  ],
+  // portfolio: [
+  //   { title: "Guest lecture: human-centered design", caption: "Undergraduate UX prototyping course, Penn State.", date: "Fall 2026", image: "images/portfolio-1.jpg", link: "" },
+  //   { title: "IndustryXchange poster",              caption: "Evaluating multimodal AI as a driving assistant.", date: "2026", image: "images/portfolio-2.jpg", link: "" },
+  //   { title: "KGSA events",                         caption: "Vice President, Korean Graduate Student Association at Penn State.", date: "2026", image: "images/portfolio-4.jpg", link: "" },
+  //   // { title: "Study materials",                     caption: "A survey or experiment interface I designed.", date: "2025", image: "images/portfolio-6.jpg", link: "" },
+  // ],
 
   /* ===== 10. MORE (awards, service, activities, photo gallery) ===== */
   more: {

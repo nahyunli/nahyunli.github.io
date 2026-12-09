@@ -254,11 +254,11 @@ window.SITE = {
   talks: [
     { type: "Poster", title: "Can MLLMs Lead The Way? Evaluating MLLM Performance as Driving Assistant for Arrow-based Road Sign Comprehension", event: "IndustryXchange 2026", location: "University Park, PA", date: "2026", file: "files/poster-6.pdf" },
     { type: "Poster", title: "Diametrical Response Layout in Mouse-Tracking Method for Spatiotemporal Divergence of the Simon Effects", event: "OPAM 32", location: "New York, NY", date: "2024", file: "files/poster-5.pdf" },
-    { type: "Poster", title: "High-Frequency Stimulus: Enhanced Cognitive Control or Mere Habitual Facilitation?", event: "64th Annual Meeting of the Psychonomic Society", location: "San Francisco, CA", date: "2023", file: "files/poster-4.pdf" },
-    { type: "Poster", title: "Different Patterns of the Delta Function in Mouse-Tracking Measures: The Location-, Arrow-, and Word-based Simon Tasks", event: "63rd Annual Meeting of the Psychonomic Society", location: "Boston, MA", date: "2022", file: "files/poster-3.pdf" },
-    { type: "Poster", title: "Simple is the Best!: Visual Complexity of Head-Up Display Modulates Driving Performance", event: "Applied Human Factors and Ergonomics Conference", location: "New York, NY", date: "2022", file: "files/poster-2.pdf" },
+    { type: "Poster", title: "High-Frequency Stimulus: Enhanced Cognitive Control or Mere Habitual Facilitation?", event: "64th Annual Meeting of the Psychonomic Society", location: "San Francisco, CA", date: "2023", file: "" },
+    { type: "Poster", title: "Different Patterns of the Delta Function in Mouse-Tracking Measures: The Location-, Arrow-, and Word-based Simon Tasks", event: "63rd Annual Meeting of the Psychonomic Society", location: "Boston, MA", date: "2022", file: "" },
+    { type: "Poster", title: "Simple is the Best!: Visual Complexity of Head-Up Display Modulates Driving Performance", event: "Applied Human Factors and Ergonomics Conference", location: "New York, NY", date: "2022", file: "" },
     { type: "Talk",   title: "Simple is the Best!: Visual Complexity of Head-Up Display Modulates Driving Performance", event: "Korean Society for Cognitive and Biological Psychology (Award for Excellent Academic Talk)", location: "Virtual", date: "2022", file: "" },
-    { type: "Poster", title: "Cognitive Control in Location- and Arrow-based Simon Tasks", event: "62nd Annual Meeting of the Psychonomic Society", location: "Virtual", date: "2021", file: "files/poster-1.pdf" },
+    { type: "Poster", title: "Cognitive Control in Location- and Arrow-based Simon Tasks", event: "62nd Annual Meeting of the Psychonomic Society", location: "Virtual", date: "2021", file: "" },
     { type: "Talk",   title: "Cognitive Control in Different Modes of Task-irrelevant Spatial Information", event: "Korean Society for Cognitive and Biological Psychology", location: "Virtual", date: "2021", file: "" },
   ],
 

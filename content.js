@@ -43,8 +43,8 @@ window.SITE = {
   // Your bio. Each set of quotes is one paragraph.
   bio: [
     "I'm a **UX researcher** and Ph.D. student at Penn State's [College of Information Sciences and Technology](https://ist.psu.edu). I study how people understand, trust, and make decisions with technology, and I turn what I find into practical design recommendations.",
-    "Over 5+ years of hands-on user research, I've run controlled experiments, large online surveys, and usability evaluations across three areas: **AI transparency** (how people read and act on \"AI-generated\" labels), **usable security**, and **automotive interfaces** such as head-up displays.",
-    "Before Penn State, I earned my M.S. in Behavioral and Cognitive Neuroscience at **Korea University**, where I worked as a researcher studying attention and decision-making. I'm a native Korean speaker, fluent in English, and have worked as a professional Korean–English interpreter."
+    "Over 5+ years of hands-on user research, I've run controlled experiments from laboratory to online settings, large online surveys, and usability evaluations across three areas: **AI transparency** (how people read and act on \"AI-generated\" labels), **usable security**, and **automotive interfaces** such as head-up displays.",
+    "Before Penn State, I earned my M.S. in Behavioral and Cognitive Neuroscience at **Korea University**, where I worked as a researcher studying human spatial cognition and decision-making. I'm a native Korean speaker, fluent in English, and have worked as a professional Korean–English interpreter."
   ],
 
   /* ===== 2. LINKS (sidebar icons + Contact) =====

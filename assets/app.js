@@ -155,7 +155,7 @@
           var isPoster = String(t.type).toLowerCase() === "poster";
           return '<li class="talk" data-type="' + (isPoster ? "Poster" : "Talk") + '"><span class="badge ' + (isPoster ? "poster-t" : "talk-t") + '">' + (isPoster ? "Poster" : "Talk") + "</span>" +
             '<div class="talk-body"><h3>' + esc(t.title) + '</h3><p class="entry-meta">' + esc(t.event) + (t.location ? " · " + esc(t.location) : "") + (t.date ? " · " + esc(t.date) : "") + "</p></div>" +
-            '<div class="btns">' + (t.file ? '<button type="button" class="btn" data-view="' + i + '">' + (isPoster ? "View poster" : "View slides") + "</button>" : "") + "</div></li>";
+            '<div class="btns">' + (t.file ? '<button type="button" class="btn" data-view="' + i + '">' + (/\.(mp4|webm|m4v|mov)$/i.test(t.file) ? "Watch video" : (isPoster ? "View poster" : "View slides")) + "</button>" : "") + "</div></li>";
         }).join("") + "</ul></div>" : "") +
       "</section>";
   }
@@ -301,12 +301,13 @@
   function openViewer(t) {
     if (!t || !t.file) return;
     var isPdf = /\.pdf$/i.test(t.file);
+    var isVideo = /\.(mp4|webm|m4v|mov)$/i.test(t.file);
     var poster = String(t.type).toLowerCase() === "poster" && !t.photo;
     var box = document.createElement("div");
     box.className = "viewer"; box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true"); box.setAttribute("aria-label", t.title);
     box.innerHTML = '<div class="viewer-bar"><span class="viewer-title">' + esc(t.title) + "</span>" +
       (isPdf && !poster ? '<button class="vbtn" data-act="prev" aria-label="Previous slide">←</button><span class="vcount" id="vcount">…</span><button class="vbtn" data-act="next" aria-label="Next slide">→</button>' : "") +
-      '<button class="vbtn" data-act="out" aria-label="Zoom out">−</button><button class="vbtn" data-act="in" aria-label="Zoom in">+</button>' +
+      (isVideo ? "" : '<button class="vbtn" data-act="out" aria-label="Zoom out">−</button><button class="vbtn" data-act="in" aria-label="Zoom in">+</button>') +
       '<a class="vbtn" href="' + esc(t.file) + '" target="_blank" rel="noopener">Open file</a>' +
       '<button class="vbtn" data-act="close" aria-label="Close">Close ✕</button></div>' +
       '<div class="viewer-stage" id="vstage"><p class="viewer-msg">Loading…</p></div>';
@@ -343,6 +344,7 @@
       stage.innerHTML = '<p class="viewer-msg">This file could not be shown here. Check that the file name in content.js matches the file in the files folder, or use “Open file”.</p>';
     }
     function close() {
+      var vid = box.querySelector("video"); if (vid) vid.pause();
       box.remove(); document.body.style.overflow = ""; document.removeEventListener("keydown", onKey); window.removeEventListener("resize", draw);
     }
     function onKey(e) {
@@ -363,6 +365,14 @@
     window.addEventListener("resize", draw);
     box.querySelector('[data-act="close"]').focus();
 
+    if (isVideo) {
+      var v = document.createElement("video");
+      v.className = "viewer-video"; v.controls = true; v.preload = "metadata"; v.playsInline = true;
+      v.onerror = fail;
+      v.src = t.file;
+      stage.innerHTML = ""; stage.appendChild(v);
+      return;
+    }
     if (!isPdf) {
       img = new Image(); img.alt = t.title;
       img.onload = function () { stage.innerHTML = ""; stage.appendChild(img); draw(); };

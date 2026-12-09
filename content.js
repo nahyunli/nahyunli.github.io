@@ -258,8 +258,8 @@ window.SITE = {
     { type: "Poster", title: "Different Patterns of the Delta Function in Mouse-Tracking Measures: The Location-, Arrow-, and Word-based Simon Tasks", event: "63rd Annual Meeting of the Psychonomic Society", location: "Boston, MA", date: "2022", file: "" },
     { type: "Poster", title: "Simple is the Best!: Visual Complexity of Head-Up Display Modulates Driving Performance", event: "Applied Human Factors and Ergonomics Conference", location: "New York, NY", date: "2022", file: "" },
     { type: "Talk",   title: "Simple is the Best!: Visual Complexity of Head-Up Display Modulates Driving Performance", event: "Korean Society for Cognitive and Biological Psychology (Award for Excellent Academic Talk)", location: "Virtual", date: "2022", file: "" },
-    { type: "Poster", title: "Cognitive Control in Location- and Arrow-based Simon Tasks", event: "62nd Annual Meeting of the Psychonomic Society", location: "Virtual", date: "2021", file: "" },
-    { type: "Talk",   title: "Cognitive Control in Different Modes of Task-irrelevant Spatial Information", event: "Korean Society for Cognitive and Biological Psychology", location: "Virtual", date: "2021", file: "file/talk-1.mp4" },
+    { type: "Poster", title: "Cognitive Control in Location- and Arrow-based Simon Tasks", event: "62nd Annual Meeting of the Psychonomic Society", location: "Virtual", date: "2021", file: "files/talk-1.mp4" },
+    { type: "Talk",   title: "Cognitive Control in Different Modes of Task-irrelevant Spatial Information", event: "Korean Society for Cognitive and Biological Psychology", location: "Virtual", date: "2021", file: "" },
   ],
 
   /* ===== 9. PORTFOLIO (picture grid of smaller things) =====

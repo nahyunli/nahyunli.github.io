@@ -285,3 +285,6 @@ a.tile-media { cursor: pointer; }
   .talk .btns { margin-top: 0; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Keep hidden items hidden (talk filters, empty nav links) even when a rule sets display */
+[hidden] { display: none !important; }
